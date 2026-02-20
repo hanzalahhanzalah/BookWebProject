@@ -1,0 +1,120 @@
+﻿@model IEnumerable<Category>
+<partial name="_Notifications" />
+
+
+<!-- HEADER -->
+<form method="get">
+
+    <input type="text"
+           name="search"
+           value="@Context.Request.Query["search"]"
+           placeholder="Search category..."
+           style="padding:8px; width:250px;" />
+
+    <button type="submit">Search</button>
+
+</form>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+
+    <h2 style="margin:0;">Categories</h2>
+
+    <a href="/Category/Create"
+       style="
+        background:#2563eb;
+        color:white;
+        padding:10px 16px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:600;">
+        + Add Category
+    </a>
+
+</div>
+
+
+@if (Model.Any())
+{
+    <table style="
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 10px 25px rgba(0,0,0,0.05);
+        ">
+
+        <thead style="background:#f1f5f9;">
+            <tr>
+                <th style="padding:14px; text-align:left;">Name</th>
+                <th style="padding:14px; text-align:left;">Order</th>
+                <th style="padding:14px; text-align:left;">Created</th>
+                <th style="padding:14px; text-align:right;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="
+                        border-top:1px solid #e5e7eb;
+                        transition:0.2s;
+                    "
+                    onmouseover="this.style.background='#f9fafb'"
+                    onmouseout="this.style.background='white'">
+
+                    <td style="padding:14px;">@item.Name</td>
+
+                    <td style="padding:14px;">@item.Order</td>
+
+                    <td style="padding:14px;">
+                        @item.Date.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td style="padding:14px; text-align:right;">
+
+                        <!-- EDIT -->
+                        <a href="/Category/Edit/@item.Id"
+                           style="
+                                background:#f59e0b;
+                                color:white;
+                                padding:6px 12px;
+                                border-radius:6px;
+                                text-decoration:none;
+                                font-size:14px;">
+                            Edit
+                        </a>
+
+                        <!-- DELETE -->
+                        <a href="/Category/Delete/@item.Id"
+                           style="
+                                background:#ef4444;
+                                color:white;
+                                padding:6px 12px;
+                                border-radius:6px;
+                                text-decoration:none;
+                                font-size:14px;
+                                margin-left:6px;">
+                            Delete
+                        </a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}
+else
+{
+    <div style="
+            padding:40px;
+            background:white;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.05);
+        ">
+        <h3>No Categories Found</h3>
+        <p style="color:gray;">Start by creating your first category.</p>
+    </div>
+}
